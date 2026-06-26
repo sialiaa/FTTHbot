@@ -1,0 +1,27 @@
+from telegram import Bot
+from telegram.ext import Application
+from apscheduler.schedulers.asyncio import AsyncIOScheduler
+import asyncio
+
+TOKEN = "ВСТАВЬ_СЮДА_ТОКЕН"
+CHAT_ID = -1001234567890  # вставишь свой id группы
+
+async def send_message(app):
+    await app.bot.send_message(
+        chat_id=CHAT_ID,
+        text="Доброе утро ☀️ Напоминание на сегодня!"
+    )
+
+async def main():
+    app = Application.builder().token(TOKEN).build()
+
+    scheduler = AsyncIOScheduler()
+    scheduler.add_job(send_message, "cron", hour=12, minute=0, args=[app])
+    scheduler.start()
+
+    print("Bot started")
+
+    await app.run_polling()
+
+if __name__ == "__main__":
+    asyncio.run(main())
